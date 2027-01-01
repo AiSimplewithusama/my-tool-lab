@@ -55,6 +55,11 @@ Type something and pick upper, lower, title, or sentence case.
 Converts simple units (length, weight, temperature).  
 Pick what you're converting from and to, enter a number, and see the result.
 
+## Regex
+Tests a regular expression against text.  
+Type a pattern, choose flags (g, i, m, s), paste test text, then click Test.  
+It shows every match, its position, and any capture groups. Errors are shown if the pattern is invalid.
+
 ---
 
 ## Theme

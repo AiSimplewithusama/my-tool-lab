@@ -158,6 +158,7 @@ const tools = [
   { id: 'count', name: 'Counter' },
   { id: 'case', name: 'Case' },
   { id: 'units', name: 'Units' },
+  { id: 'regex', name: 'Regex' },
 ];
 
 const nav = document.getElementById('nav');
@@ -278,6 +279,26 @@ function getToolHTML(id) {
       </div>
       <button class="primary" id="unitConvert">Convert</button>
       <div class="output" id="unitOut"></div></div></div>`,
+    regex: `<div class="tool active"><div class="card"><h2>Regex Tester</h2>
+      <label>Pattern</label>
+      <input id="regexPattern" placeholder="e.g. \\d+ or (\\w+)@(\\w+\\.\\w+)" value="\\b\\w+@\\w+\\.\\w+\\b">
+      <div class="row" style="margin-top:.4rem">
+        <div style="flex:1">
+          <label>Flags</label>
+          <div>
+            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagG" checked> g (global)</label>
+            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagI"> i (ignore case)</label>
+            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagM"> m (multiline)</label>
+            <label style="display:inline-block"><input type="checkbox" id="flagS"> s (dotall)</label>
+          </div>
+        </div>
+      </div>
+      <label style="margin-top:.5rem">Test string</label>
+      <textarea id="regexText" placeholder="Paste text to test against the pattern">Contact us at hello@example.com or support@mytool.lab for help.</textarea>
+      <button class="primary" id="regexRun" style="margin-top:.45rem">Test</button>
+      <div class="output" id="regexOut"></div>
+      <p class="small">Matches, groups, and any errors are shown below. Everything runs locally.</p>
+    </div></div>`,
   };
   return templates[id] || '';
 }
@@ -316,6 +337,7 @@ function attachHandlers(id) {
     });
   }
   if (id === 'units') document.getElementById('unitConvert').onclick = convertUnits;
+  if (id === 'regex') document.getElementById('regexRun').onclick = runRegex;
 }
 
 function runDiff() {
@@ -460,6 +482,51 @@ function convertUnits() {
   const base = toBase[from](val);
   const result = fromBase[to](base);
   out.textContent = `${val} ${from} = ${result.toPrecision(6)} ${to}`;
+}
+
+function runRegex() {
+  const pattern = document.getElementById('regexPattern').value;
+  const text = document.getElementById('regexText').value;
+  const out = document.getElementById('regexOut');
+  let flags = '';
+  if (document.getElementById('flagG').checked) flags += 'g';
+  if (document.getElementById('flagI').checked) flags += 'i';
+  if (document.getElementById('flagM').checked) flags += 'm';
+  if (document.getElementById('flagS').checked) flags += 's';
+
+  try {
+    const re = new RegExp(pattern, flags);
+    const matches = [];
+    if (flags.includes('g')) {
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        matches.push({ full: m[0], groups: m.slice(1), index: m.index });
+        if (m.index === re.lastIndex) re.lastIndex++;
+      }
+    } else {
+      const m = re.exec(text);
+      if (m) matches.push({ full: m[0], groups: m.slice(1), index: m.index });
+    }
+
+    if (!matches.length) {
+      out.textContent = 'No matches.';
+      return;
+    }
+
+    let result = `Found ${matches.length} match${matches.length === 1 ? '' : 'es'}:\n\n`;
+    matches.forEach((m, i) => {
+      result += `#${i + 1} at index ${m.index}: "${m.full}"\n`;
+      if (m.groups.length) {
+        m.groups.forEach((g, gi) => {
+          result += `  Group ${gi + 1}: ${g === undefined ? '(undefined)' : '"' + g + '"'}\n`;
+        });
+      }
+      result += '\n';
+    });
+    out.textContent = result.trim();
+  } catch (e) {
+    out.textContent = 'Regex error: ' + e.message;
+  }
 }
 
 const themeBtn = document.getElementById('themeBtn');

@@ -29,6 +29,7 @@ Open `index.html` in any browser (or serve the folder). Tools currently availabl
 - Text counter (characters, words, lines)
 - Case converter
 - Unit converter (length, weight, temperature — expandable)
+- **Regex Tester** (pattern, flags, matches + groups)
 
 ## How to use
 
@@ -43,7 +44,6 @@ A plain-language guide is in `USE-ME.md`.
 
 - CSV viewer / simple filter
 - Markdown preview
-- Regex tester
 - Image format conversion / resize (client-side, no upload)
 - Simple checklist / local notes (stored in localStorage)
 - File size & bitrate calculators
