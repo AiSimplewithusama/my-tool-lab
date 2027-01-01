@@ -51,18 +51,18 @@ const tools = [
   {id:'count',name:'Counter'}
 ];
 const defaultTemplates = [
-  {name:"YouTube Description",body:"Title: {{title}}\n\n{{hook}}\n\nIn this video:\n- {{point1}}\n- {{point2}}\n\n#{{hashtag1}} #{{hashtag2}}"},
-  {name:"Professional Email",body:"Subject: {{subject}}\n\nHi {{name}},\n\n{{opening}}\n\n{{main}}\n\nBest,\n{{your_name}}"},
-  {name:"LinkedIn Post",body:"{{hook}}\n\n{{story}}\n\nTakeaway: {{takeaway}}\n\n#{{hashtag}}"},
-  {name:"Meeting Notes",body:"Meeting: {{title}}\nDate: {{date}}\n\nDecisions:\n{{decisions}}\n\nActions:\n{{actions}}"}
+  {name:"YouTube Description", body:"Title: {{title}}\n\n{{hook}}\n\nIn this video:\n- {{point1}}\n- {{point2}}\n\n#{{hashtag1}} #{{hashtag2}}"},
+  {name:"Professional Email", body:"Subject: {{subject}}\n\nHi {{name}},\n\n{{opening}}\n\n{{main}}\n\nBest,\n{{your_name}}"},
+  {name:"LinkedIn Post", body:"{{hook}}\n\n{{story}}\n\nTakeaway: {{takeaway}}\n\n#{{hashtag}}"},
+  {name:"Meeting Notes", body:"Meeting: {{title}}\nDate: {{date}}\n\nDecisions:\n{{decisions}}\n\nActions:\n{{actions}}"}
 ];
 let current = 'templates';
 const nav = document.getElementById('nav');
 const mainEl = document.getElementById('main');
 
 function renderNav(){
-  nav.innerHTML = tools.map(t=>`<button data-t="${t.id}" class="${t.id===current?'active':''}">${t.name}</button>`).join('');
-  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{current=b.dataset.t;render();});
+  nav.innerHTML = tools.map(t => `<button data-t="${t.id}" class="${t.id===current?'active':''}">${t.name}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b => b.onclick = () => { current = b.dataset.t; render(); });
 }
 function render(){
   renderNav();
@@ -71,7 +71,7 @@ function render(){
 }
 function getHTML(id){
   const map = {
-    templates:`<div class="card"><h2>Template Engine</h2>
+    templates: `<div class="card"><h2>Template Engine</h2>
       <label>Saved templates</label><select id="tplSel"></select>
       <label style="margin-top:.4rem">Template body (use {{variable}})</label>
       <textarea id="tplBody"></textarea>
@@ -80,15 +80,15 @@ function getHTML(id){
       <button class="secondary" id="tplSave">Save New</button>
       <div class="output" id="tplOut"></div>
       <p class="small">Stored only in this browser.</p></div>`,
-    matrix:`<div class="card"><h2>Weighted Decision Matrix</h2>
+    matrix: `<div class="card"><h2>Weighted Decision Matrix</h2>
       <div class="row">
-        <div style="flex:1"><label>Options (one per line)</label><textarea id="matOpt" placeholder="Buy A\nBuy B"></textarea></div>
-        <div style="flex:1"><label>Criteria (name:weight)</label><textarea id="matCrit" placeholder="Price:4\nQuality:5"></textarea></div>
+        <div style="flex:1"><label>Options (one per line)</label><textarea id="matOpt" placeholder="Buy A&#10;Buy B"></textarea></div>
+        <div style="flex:1"><label>Criteria (name:weight)</label><textarea id="matCrit" placeholder="Price:4&#10;Quality:5"></textarea></div>
       </div>
       <button class="primary" id="matBuild">Build</button>
       <div id="matTable" style="margin-top:.5rem;overflow:auto"></div>
       <div class="output" id="matOut"></div></div>`,
-    inbox:`<div class="card"><h2>Research Inbox</h2>
+    inbox: `<div class="card"><h2>Research Inbox</h2>
       <div class="row">
         <div style="flex:2"><label>Title</label><input id="inTitle"></div>
         <div style="flex:1"><label>Status</label><select id="inStatus"><option>to-read</option><option>reading</option><option>done</option><option>archived</option></select></div>
@@ -98,7 +98,7 @@ function getHTML(id){
       <button class="primary" id="inAdd">Add</button>
       <div class="row" style="margin-top:.4rem"><input id="inSearch" placeholder="Search..." style="flex:1"><select id="inFilter"><option value="">All</option><option>to-read</option><option>reading</option><option>done</option><option>archived</option></select></div>
       <div id="inList"></div></div>`,
-    warranty:`<div class="card"><h2>Warranty Vault</h2>
+    warranty: `<div class="card"><h2>Warranty Vault</h2>
       <div class="row">
         <div style="flex:2"><label>Name</label><input id="wName"></div>
         <div style="flex:1"><label>Purchase date</label><input type="date" id="wDate"></div>
@@ -109,122 +109,256 @@ function getHTML(id){
       <button class="primary" id="wAdd">Save</button>
       <div id="wList"></div>
       <p class="small">Images stored as data in this browser only.</p></div>`,
-    diff:`<div class="card"><h2>Text Diff</h2><div class="row"><div style="flex:1"><label>Original</label><textarea id="dA"></textarea></div><div style="flex:1"><label>Modified</label><textarea id="dB"></textarea></div></div><button class="primary" id="dRun">Compare</button><div class="output" id="dOut"></div></div>`,
-    json:`<div class="card"><h2>JSON</h2><textarea id="jIn"></textarea><div class="row"><button class="primary" id="jFmt">Format</button><button class="secondary" id="jMin">Minify</button><button class="secondary" id="jVal">Validate</button></div><div class="output" id="jOut"></div></div>`,
-    regex:`<div class="card"><h2>Regex</h2><label>Pattern</label><input id="rPat" value="\\b\\w+@\\w+\\.\\w+\\b"><div><label><input type="checkbox" id="rG" checked> g</label> <label><input type="checkbox" id="rI"> i</label></div><textarea id="rText">hello@example.com</textarea><button class="primary" id="rRun">Test</button><div class="output" id="rOut"></div></div>`,
-    pass:`<div class="card"><h2>Password</h2><label>Length</label><input type="number" id="pLen" value="20"><button class="primary" id="pGen">Generate</button><div class="output" id="pOut"></div></div>`,
-    count:`<div class="card"><h2>Counter</h2><textarea id="cIn"></textarea><div class="output" id="cOut"></div></div>`
+    diff: `<div class="card"><h2>Text Diff</h2><div class="row"><div style="flex:1"><label>Original</label><textarea id="dA"></textarea></div><div style="flex:1"><label>Modified</label><textarea id="dB"></textarea></div></div><button class="primary" id="dRun">Compare</button><div class="output" id="dOut"></div></div>`,
+    json: `<div class="card"><h2>JSON</h2><textarea id="jIn"></textarea><div class="row"><button class="primary" id="jFmt">Format</button><button class="secondary" id="jMin">Minify</button><button class="secondary" id="jVal">Validate</button></div><div class="output" id="jOut"></div></div>`,
+    regex: `<div class="card"><h2>Regex</h2><label>Pattern</label><input id="rPat" value="\\b\\w+@\\w+\\.\\w+\\b"><div><label><input type="checkbox" id="rG" checked> g</label> <label><input type="checkbox" id="rI"> i</label></div><textarea id="rText">hello@example.com</textarea><button class="primary" id="rRun">Test</button><div class="output" id="rOut"></div></div>`,
+    pass: `<div class="card"><h2>Password</h2><label>Length</label><input type="number" id="pLen" value="20"><button class="primary" id="pGen">Generate</button><div class="output" id="pOut"></div></div>`,
+    count: `<div class="card"><h2>Counter</h2><textarea id="cIn"></textarea><div class="output" id="cOut"></div></div>`
   };
-  return map[id]||'<div class="card">Tool</div>';
+  return map[id] || '<div class="card">Tool</div>';
 }
 function attach(id){
-  if(id==='templates') initTpl();
-  if(id==='matrix') document.getElementById('matBuild').onclick=buildMat;
-  if(id==='inbox'){renderInbox();document.getElementById('inAdd').onclick=addInbox;document.getElementById('inSearch').oninput=renderInbox;document.getElementById('inFilter').onchange=renderInbox;}
-  if(id==='warranty'){renderW();document.getElementById('wAdd').onclick=addW;}
-  if(id==='diff') document.getElementById('dRun').onclick=()=>{
-    const a=document.getElementById('dA').value.split('\n'),b=document.getElementById('dB').value.split('\n');
-    let o=''; for(let i=0;i<Math.max(a.length,b.length);i++){const la=a[i]||'',lb=b[i]||''; o+= la===lb?`  ${la}\n`:`- ${la}\n+ ${lb}\n`;}
-    document.getElementById('dOut').textContent=o||'No differences';
-  };
-  if(id==='json'){
-    document.getElementById('jFmt').onclick=()=>jsonOp('f');
-    document.getElementById('jMin').onclick=()=>jsonOp('m');
-    document.getElementById('jVal').onclick=()=>jsonOp('v');
+  if(id === 'templates') initTpl();
+  if(id === 'matrix') document.getElementById('matBuild').onclick = buildMat;
+  if(id === 'inbox'){
+    renderInbox();
+    document.getElementById('inAdd').onclick = addInbox;
+    document.getElementById('inSearch').oninput = renderInbox;
+    document.getElementById('inFilter').onchange = renderInbox;
   }
-  if(id==='regex') document.getElementById('rRun').onclick=runRegex;
-  if(id==='pass') document.getElementById('pGen').onclick=()=>{
-    const len=+document.getElementById('pLen').value||20;
-    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
-    const arr=new Uint32Array(len); crypto.getRandomValues(arr);
-    document.getElementById('pOut').textContent=[...arr].map(n=>chars[n%chars.length]).join('');
+  if(id === 'warranty'){
+    renderW();
+    document.getElementById('wAdd').onclick = addW;
+  }
+  if(id === 'diff') document.getElementById('dRun').onclick = () => {
+    const a = document.getElementById('dA').value.split('\n');
+    const b = document.getElementById('dB').value.split('\n');
+    let o = '';
+    for(let i = 0; i < Math.max(a.length, b.length); i++){
+      const la = a[i] || '', lb = b[i] || '';
+      o += la === lb ? `  ${la}\n` : `- ${la}\n+ ${lb}\n`;
+    }
+    document.getElementById('dOut').textContent = o || 'No differences';
   };
-  if(id==='count'){
-    const ta=document.getElementById('cIn');
-    const upd=()=>{const t=ta.value; document.getElementById('cOut').textContent=`Chars: ${t.length}\nWords: ${t.trim()?t.trim().split(/\\s+/).length:0}\nLines: ${t.split('\\n').length}`;};
-    ta.oninput=upd; upd();
+  if(id === 'json'){
+    document.getElementById('jFmt').onclick = () => jsonOp('f');
+    document.getElementById('jMin').onclick = () => jsonOp('m');
+    document.getElementById('jVal').onclick = () => jsonOp('v');
+  }
+  if(id === 'regex') document.getElementById('rRun').onclick = runRegex;
+  if(id === 'pass') document.getElementById('pGen').onclick = () => {
+    const len = +document.getElementById('pLen').value || 20;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
+    const arr = new Uint32Array(len);
+    crypto.getRandomValues(arr);
+    document.getElementById('pOut').textContent = [...arr].map(n => chars[n % chars.length]).join('');
+  };
+  if(id === 'count'){
+    const ta = document.getElementById('cIn');
+    const upd = () => {
+      const t = ta.value;
+      const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+      document.getElementById('cOut').textContent = `Chars: ${t.length}\nWords: ${words}\nLines: ${t.split('\n').length}`;
+    };
+    ta.oninput = upd;
+    upd();
   }
 }
 function jsonOp(m){
-  const raw=document.getElementById('jIn').value, out=document.getElementById('jOut');
-  try{const o=JSON.parse(raw); out.textContent=m==='f'?JSON.stringify(o,null,2):m==='m'?JSON.stringify(o):'Valid JSON';}
-  catch(e){out.textContent='Error: '+e.message;}
+  const raw = document.getElementById('jIn').value;
+  const out = document.getElementById('jOut');
+  try {
+    const o = JSON.parse(raw);
+    out.textContent = m === 'f' ? JSON.stringify(o, null, 2) : m === 'm' ? JSON.stringify(o) : 'Valid JSON';
+  } catch(e) {
+    out.textContent = 'Error: ' + e.message;
+  }
 }
 function runRegex(){
-  const pat=document.getElementById('rPat').value, text=document.getElementById('rText').value, out=document.getElementById('rOut');
-  let flags=''; if(document.getElementById('rG').checked) flags+='g'; if(document.getElementById('rI').checked) flags+='i';
-  try{
-    const re=new RegExp(pat,flags); const matches=[];
-    if(flags.includes('g')){let m; while(m=re.exec(text)){matches.push(m[0]); if(m.index===re.lastIndex) re.lastIndex++;}}
-    else{const m=re.exec(text); if(m) matches.push(m[0]);}
-    out.textContent=matches.length?matches.join('\n'):'No matches';
-  }catch(e){out.textContent='Error: '+e.message;}
+  const pat = document.getElementById('rPat').value;
+  const text = document.getElementById('rText').value;
+  const out = document.getElementById('rOut');
+  let flags = '';
+  if(document.getElementById('rG').checked) flags += 'g';
+  if(document.getElementById('rI').checked) flags += 'i';
+  try {
+    const re = new RegExp(pat, flags);
+    const matches = [];
+    if(flags.includes('g')){
+      let m;
+      while((m = re.exec(text)) !== null){
+        matches.push(m[0]);
+        if(m.index === re.lastIndex) re.lastIndex++;
+      }
+    } else {
+      const m = re.exec(text);
+      if(m) matches.push(m[0]);
+    }
+    out.textContent = matches.length ? matches.join('\n') : 'No matches';
+  } catch(e) {
+    out.textContent = 'Error: ' + e.message;
+  }
 }
-function loadT(){let s=JSON.parse(localStorage.getItem('mtl-t')||'null'); if(!s){s=defaultTemplates; localStorage.setItem('mtl-t',JSON.stringify(s));} return s;}
+function loadT(){
+  let s = JSON.parse(localStorage.getItem('mtl-t') || 'null');
+  if(!s){
+    s = defaultTemplates;
+    localStorage.setItem('mtl-t', JSON.stringify(s));
+  }
+  return s;
+}
 function initTpl(){
-  const sel=document.getElementById('tplSel'); const list=loadT();
-  sel.innerHTML=list.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
-  sel.onchange=loadSel; loadSel();
-  document.getElementById('tplFill').onclick=fillT;
-  document.getElementById('tplSave').onclick=()=>{const n=prompt('Template name?'); if(!n)return; const l=loadT(); l.push({name:n,body:document.getElementById('tplBody').value}); localStorage.setItem('mtl-t',JSON.stringify(l)); initTpl();};
+  const sel = document.getElementById('tplSel');
+  const list = loadT();
+  sel.innerHTML = list.map((t, i) => `<option value="${i}">${t.name}</option>`).join('');
+  sel.onchange = loadSel;
+  loadSel();
+  document.getElementById('tplFill').onclick = fillT;
+  document.getElementById('tplSave').onclick = () => {
+    const n = prompt('Template name?');
+    if(!n) return;
+    const l = loadT();
+    l.push({name: n, body: document.getElementById('tplBody').value});
+    localStorage.setItem('mtl-t', JSON.stringify(l));
+    initTpl();
+  };
 }
-function loadSel(){const t=loadT()[document.getElementById('tplSel').value]; document.getElementById('tplBody').value=t.body; const vars=[...new Set((t.body.match(/\\{\\{([^}]+)\\}\\}/g)||[]).map(x=>x.slice(2,-2).trim()))]; document.getElementById('tplVars').innerHTML=vars.map(v=>`<div style="flex:1;min-width:120px"><label>{{${v}}}</label><input data-v="${v}"></div>`).join('');}
-function fillT(){let b=document.getElementById('tplBody').value; document.querySelectorAll('[data-v]').forEach(i=>{b=b.replace(new RegExp('\\\\{\\\\{\\\\s*'+i.dataset.v+'\\\\s*\\\\}\\\\}','g'), i.value||'{{'+i.dataset.v+'}}');}); document.getElementById('tplOut').textContent=b;}
+function loadSel(){
+  const t = loadT()[document.getElementById('tplSel').value];
+  document.getElementById('tplBody').value = t.body;
+  const matches = t.body.match(/\{\{([^}]+)\}\}/g) || [];
+  const vars = [...new Set(matches.map(x => x.slice(2, -2).trim()))];
+  document.getElementById('tplVars').innerHTML = vars.map(v =>
+    `<div style="flex:1;min-width:120px"><label>{{${v}}}</label><input data-v="${v}"></div>`
+  ).join('');
+}
+function fillT(){
+  let b = document.getElementById('tplBody').value;
+  document.querySelectorAll('[data-v]').forEach(i => {
+    const re = new RegExp('\\{\\{\\s*' + i.dataset.v + '\\s*\\}\\}', 'g');
+    b = b.replace(re, i.value || '{{' + i.dataset.v + '}}');
+  });
+  document.getElementById('tplOut').textContent = b;
+}
 function buildMat(){
-  const opts=document.getElementById('matOpt').value.split('\\n').map(s=>s.trim()).filter(Boolean);
-  const crit=document.getElementById('matCrit').value.split('\\n').map(s=>s.trim()).filter(Boolean).map(l=>{const [n,w]=l.split(':'); return {name:n.trim(),w:parseFloat(w)||1};});
-  if(!opts.length||!crit.length){document.getElementById('matOut').textContent='Add options and criteria'; return;}
-  let html='<table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr><th></th>'+crit.map(c=>`<th>${c.name}<br><span class="small">w${c.w}</span></th>`).join('')+'<th>Total</th></tr>';
-  opts.forEach((o,oi)=>{html+=`<tr><td>${o}</td>`+crit.map((c,ci)=>`<td><input type="number" class="ms" data-o="${oi}" data-c="${ci}" value="0" style="width:50px"></td>`).join('')+`<td id="tot${oi}">0</td></tr>`;});
-  html+='</table>'; document.getElementById('matTable').innerHTML=html;
-  document.querySelectorAll('.ms').forEach(i=>i.oninput=()=>updMat(opts,crit));
-  updMat(opts,crit);
+  const opts = document.getElementById('matOpt').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const crit = document.getElementById('matCrit').value.split('\n').map(s => s.trim()).filter(Boolean).map(l => {
+    const parts = l.split(':');
+    return {name: (parts[0] || '').trim(), w: parseFloat(parts[1]) || 1};
+  });
+  if(!opts.length || !crit.length){
+    document.getElementById('matOut').textContent = 'Add options and criteria';
+    return;
+  }
+  let html = '<table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr><th></th>';
+  crit.forEach(c => { html += `<th>${c.name}<br><span class="small">w${c.w}</span></th>`; });
+  html += '<th>Total</th></tr>';
+  opts.forEach((o, oi) => {
+    html += `<tr><td>${o}</td>`;
+    crit.forEach((c, ci) => {
+      html += `<td><input type="number" class="ms" data-o="${oi}" data-c="${ci}" value="0" style="width:50px"></td>`;
+    });
+    html += `<td id="tot${oi}">0</td></tr>`;
+  });
+  html += '</table>';
+  document.getElementById('matTable').innerHTML = html;
+  document.querySelectorAll('.ms').forEach(i => i.oninput = () => updMat(opts, crit));
+  updMat(opts, crit);
 }
-function updMat(opts,crit){
-  const tot=opts.map(()=>0);
-  document.querySelectorAll('.ms').forEach(i=>{tot[+i.dataset.o]+=(+i.value||0)*crit[+i.dataset.c].w;});
-  opts.forEach((_,i)=>document.getElementById('tot'+i).textContent=tot[i].toFixed(1));
-  const rank=opts.map((n,i)=>({n,t:tot[i]})).sort((a,b)=>b.t-a.t);
-  document.getElementById('matOut').textContent='Ranking:\\n'+rank.map((r,i)=>`${i+1}. ${r.n} — ${r.t.toFixed(1)}`).join('\\n');
+function updMat(opts, crit){
+  const tot = opts.map(() => 0);
+  document.querySelectorAll('.ms').forEach(i => {
+    tot[+i.dataset.o] += (+i.value || 0) * crit[+i.dataset.c].w;
+  });
+  opts.forEach((_, i) => { document.getElementById('tot' + i).textContent = tot[i].toFixed(1); });
+  const rank = opts.map((n, i) => ({n, t: tot[i]})).sort((a, b) => b.t - a.t);
+  document.getElementById('matOut').textContent = 'Ranking:\n' + rank.map((r, i) => `${i+1}. ${r.n} — ${r.t.toFixed(1)}`).join('\n');
 }
-function loadI(){return JSON.parse(localStorage.getItem('mtl-i')||'[]');}
+function loadI(){ return JSON.parse(localStorage.getItem('mtl-i') || '[]'); }
 function renderInbox(){
-  const q=(document.getElementById('inSearch').value||'').toLowerCase();
-  const f=document.getElementById('inFilter').value;
-  let list=loadI(); if(f) list=list.filter(i=>i.status===f); if(q) list=list.filter(i=>(i.title+i.notes+i.tags).toLowerCase().includes(q));
-  document.getElementById('inList').innerHTML=list.map(i=>`<div class="item"><strong>${i.title}</strong> <span class="small">(${i.status})</span><div class="small">${i.tags||''}</div><div style="white-space:pre-wrap;margin:.2rem 0">${i.notes||''}</div><button class="secondary" onclick="delI(${i.id})">Delete</button></div>`).join('')||'<p class="small">Empty</p>';
+  const q = (document.getElementById('inSearch').value || '').toLowerCase();
+  const f = document.getElementById('inFilter').value;
+  let list = loadI();
+  if(f) list = list.filter(i => i.status === f);
+  if(q) list = list.filter(i => (i.title + i.notes + i.tags).toLowerCase().includes(q));
+  document.getElementById('inList').innerHTML = list.map(i =>
+    `<div class="item"><strong>${i.title}</strong> <span class="small">(${i.status})</span><div class="small">${i.tags || ''}</div><div style="white-space:pre-wrap;margin:.2rem 0">${i.notes || ''}</div><button class="secondary" onclick="delI(${i.id})">Delete</button></div>`
+  ).join('') || '<p class="small">Empty</p>';
 }
 function addInbox(){
-  const item={id:Date.now(),title:document.getElementById('inTitle').value||'Untitled',status:document.getElementById('inStatus').value,notes:document.getElementById('inNotes').value,tags:document.getElementById('inTags').value};
-  const l=loadI(); l.unshift(item); localStorage.setItem('mtl-i',JSON.stringify(l));
-  document.getElementById('inTitle').value=document.getElementById('inNotes').value=document.getElementById('inTags').value='';
+  const item = {
+    id: Date.now(),
+    title: document.getElementById('inTitle').value || 'Untitled',
+    status: document.getElementById('inStatus').value,
+    notes: document.getElementById('inNotes').value,
+    tags: document.getElementById('inTags').value
+  };
+  const l = loadI();
+  l.unshift(item);
+  localStorage.setItem('mtl-i', JSON.stringify(l));
+  document.getElementById('inTitle').value = '';
+  document.getElementById('inNotes').value = '';
+  document.getElementById('inTags').value = '';
   renderInbox();
 }
-function delI(id){if(!confirm('Delete?'))return; localStorage.setItem('mtl-i',JSON.stringify(loadI().filter(i=>i.id!==id))); renderInbox();}
-window.delI=delI;
-function loadW(){return JSON.parse(localStorage.getItem('mtl-w')||'[]');}
+function delI(id){
+  if(!confirm('Delete?')) return;
+  localStorage.setItem('mtl-i', JSON.stringify(loadI().filter(i => i.id !== id)));
+  renderInbox();
+}
+window.delI = delI;
+function loadW(){ return JSON.parse(localStorage.getItem('mtl-w') || '[]'); }
 function renderW(){
-  document.getElementById('wList').innerHTML=loadW().map(i=>{
-    let exp=''; if(i.date&&i.months){const d=new Date(i.date); d.setMonth(d.getMonth()+i.months); exp=d.toISOString().slice(0,10);}
-    return `<div class="item"><strong>${i.name}</strong><div class="small">Bought: ${i.date||'—'} · ${i.months} mo${exp?' · Exp: '+exp:''}</div><div style="white-space:pre-wrap">${i.notes||''}</div>${i.photo?`<img class="thumb" src="${i.photo}">`:''}<button class="secondary" onclick="delW(${i.id})">Delete</button></div>`;
-  }).join('')||'<p class="small">Empty</p>';
+  document.getElementById('wList').innerHTML = loadW().map(i => {
+    let exp = '';
+    if(i.date && i.months){
+      const d = new Date(i.date);
+      d.setMonth(d.getMonth() + i.months);
+      exp = d.toISOString().slice(0, 10);
+    }
+    return `<div class="item"><strong>${i.name}</strong><div class="small">Bought: ${i.date || '—'} · ${i.months} mo${exp ? ' · Exp: ' + exp : ''}</div><div style="white-space:pre-wrap">${i.notes || ''}</div>${i.photo ? `<img class="thumb" src="${i.photo}">` : ''}<button class="secondary" onclick="delW(${i.id})">Delete</button></div>`;
+  }).join('') || '<p class="small">Empty</p>';
 }
 function addW(){
-  const file=document.getElementById('wPhoto').files[0];
-  const base={id:Date.now(),name:document.getElementById('wName').value||'Unnamed',date:document.getElementById('wDate').value,months:+document.getElementById('wMonths').value||0,notes:document.getElementById('wNotes').value,photo:null};
-  const done=item=>{const l=loadW(); l.unshift(item); localStorage.setItem('mtl-w',JSON.stringify(l)); document.getElementById('wName').value=document.getElementById('wNotes').value=''; document.getElementById('wPhoto').value=''; renderW();};
-  if(file){const r=new FileReader(); r.onload=e=>{base.photo=e.target.result; done(base);}; r.readAsDataURL(file);}
-  else done(base);
+  const file = document.getElementById('wPhoto').files[0];
+  const base = {
+    id: Date.now(),
+    name: document.getElementById('wName').value || 'Unnamed',
+    date: document.getElementById('wDate').value,
+    months: +document.getElementById('wMonths').value || 0,
+    notes: document.getElementById('wNotes').value,
+    photo: null
+  };
+  const done = item => {
+    const l = loadW();
+    l.unshift(item);
+    localStorage.setItem('mtl-w', JSON.stringify(l));
+    document.getElementById('wName').value = '';
+    document.getElementById('wNotes').value = '';
+    document.getElementById('wPhoto').value = '';
+    renderW();
+  };
+  if(file){
+    const r = new FileReader();
+    r.onload = e => { base.photo = e.target.result; done(base); };
+    r.readAsDataURL(file);
+  } else {
+    done(base);
+  }
 }
-function delW(id){if(!confirm('Delete?'))return; localStorage.setItem('mtl-w',JSON.stringify(loadW().filter(i=>i.id!==id))); renderW();}
-window.delW=delW;
+function delW(id){
+  if(!confirm('Delete?')) return;
+  localStorage.setItem('mtl-w', JSON.stringify(loadW().filter(i => i.id !== id)));
+  renderW();
+}
+window.delW = delW;
 
-document.getElementById('themeBtn').onclick=()=>{
-  const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
-  document.documentElement.setAttribute('data-theme',n);
-  localStorage.setItem('mtl-theme',n);
+document.getElementById('themeBtn').onclick = () => {
+  const n = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', n);
+  localStorage.setItem('mtl-theme', n);
 };
-if(localStorage.getItem('mtl-theme')==='light') document.documentElement.setAttribute('data-theme','light');
+if(localStorage.getItem('mtl-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
 render();
 </script>
 </body>
