@@ -4,539 +4,227 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>my-tool-lab — Offline Toolbelt</title>
-<meta name="description" content="Privacy-first browser tools. 100% client-side. No AI. No network.">
 <style>
-:root {
-  --bg: #0c0f14;
-  --surface: #161b22;
-  --surface2: #21262d;
-  --border: #30363d;
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  --accent: #58a6ff;
-  --accent-hover: #1f6feb;
-  --success: #3fb950;
-  --radius: 10px;
-  --shadow: 0 8px 24px rgba(0,0,0,.4);
-}
-[data-theme="light"] {
-  --bg: #f6f8fa;
-  --surface: #ffffff;
-  --surface2: #f3f4f6;
-  --border: #d0d7de;
-  --text: #1f2328;
-  --text-muted: #656d76;
-  --accent: #0969da;
-  --accent-hover: #0550ae;
-  --shadow: 0 4px 12px rgba(0,0,0,.08);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  min-height: 100vh;
-}
-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: .85rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  flex-wrap: wrap;
-}
-.logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; white-space: nowrap; }
-.logo span { color: var(--accent); }
-.tagline { font-size: .75rem; color: var(--text-muted); margin-left: .5rem; }
-nav { display: flex; gap: .4rem; flex-wrap: wrap; flex: 1; justify-content: center; }
-nav button, .theme-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: .4rem .75rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: .8rem;
-  transition: all .12s;
-}
-nav button:hover, nav button.active, .theme-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-main { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
-.tool { display: none; }
-.tool.active { display: block; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.15rem;
-  margin-bottom: .9rem;
-  box-shadow: var(--shadow);
-}
-h2 { margin-bottom: .65rem; font-size: 1.25rem; }
-.row { display: flex; gap: .65rem; flex-wrap: wrap; margin-bottom: .65rem; align-items: end; }
-label { display: block; font-size: .75rem; color: var(--text-muted); margin-bottom: .2rem; }
-input, textarea, select {
-  width: 100%;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: .55rem .7rem;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: .92rem;
-}
-textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-button.primary {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: .55rem 1.1rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: .9rem;
-}
-button.primary:hover { background: var(--accent-hover); }
-button.secondary {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: .55rem .9rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: .9rem;
-}
-.output {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: .7rem;
-  margin-top: .45rem;
-  white-space: pre-wrap;
-  word-break: break-all;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: .84rem;
-  max-height: 280px;
-  overflow: auto;
-}
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-@media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } nav { justify-content: flex-start; } }
-.color-preview { width: 100%; height: 56px; border-radius: 6px; border: 1px solid var(--border); margin-top: .4rem; }
-.small { font-size: .75rem; color: var(--text-muted); margin-top: .2rem; }
-footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: .8rem; border-top: 1px solid var(--border); }
+:root{--bg:#0c0f14;--surface:#161b22;--surface2:#21262d;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--accent:#58a6ff;--accent-hover:#1f6feb;--radius:10px}
+[data-theme="light"]{--bg:#f6f8fa;--surface:#fff;--surface2:#f3f4f6;--border:#d0d7de;--text:#1f2328;--text-muted:#656d76;--accent:#0969da;--accent-hover:#0550ae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:10}
+.logo{font-weight:700}.logo span{color:var(--accent)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav button,.theme-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.3rem .6rem;border-radius:6px;cursor:pointer;font-size:.75rem}
+nav button.active,nav button:hover,.theme-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1080px;margin:0 auto;padding:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.8rem}
+h2{margin-bottom:.5rem;font-size:1.15rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem;align-items:end}
+label{display:block;font-size:.7rem;color:var(--text-muted);margin-bottom:.1rem}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .6rem;border-radius:6px;font-size:.9rem}
+textarea{min-height:90px;font-family:ui-monospace,monospace}
+button.primary{background:var(--accent);color:#fff;border:none;padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-weight:600}
+button.secondary{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .8rem;border-radius:6px;cursor:pointer}
+.output{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.6rem;margin-top:.4rem;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.8rem;max-height:240px;overflow:auto}
+.item{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.55rem;margin:.35rem 0}
+.thumb{max-width:100px;max-height:70px;border-radius:4px;margin-top:.25rem}
+.small{font-size:.7rem;color:var(--text-muted)}
+footer{text-align:center;padding:1.2rem;color:var(--text-muted);font-size:.75rem}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">my-tool-<span>lab</span><span class="tagline">offline · no AI</span></div>
+  <div class="logo">my-tool-<span>lab</span></div>
   <nav id="nav"></nav>
   <button class="theme-btn" id="themeBtn">Theme</button>
 </header>
 <main id="main"></main>
-<footer>my-tool-lab — 100% client-side. No data leaves your browser. No AI.</footer>
-
+<footer>100% client-side · offline · no AI</footer>
 <script>
 const tools = [
-  { id: 'diff', name: 'Diff' },
-  { id: 'json', name: 'JSON' },
-  { id: 'time', name: 'Time' },
-  { id: 'color', name: 'Color' },
-  { id: 'hash', name: 'Hash' },
-  { id: 'base64', name: 'Base64' },
-  { id: 'uuid', name: 'UUID' },
-  { id: 'pass', name: 'Password' },
-  { id: 'aspect', name: 'Aspect' },
-  { id: 'count', name: 'Counter' },
-  { id: 'case', name: 'Case' },
-  { id: 'units', name: 'Units' },
-  { id: 'regex', name: 'Regex' },
+  {id:'templates',name:'Templates'},
+  {id:'matrix',name:'Scorecard'},
+  {id:'inbox',name:'Inbox'},
+  {id:'warranty',name:'Warranty'},
+  {id:'diff',name:'Diff'},
+  {id:'json',name:'JSON'},
+  {id:'regex',name:'Regex'},
+  {id:'pass',name:'Password'},
+  {id:'count',name:'Counter'}
 ];
-
+const defaultTemplates = [
+  {name:"YouTube Description",body:"Title: {{title}}\n\n{{hook}}\n\nIn this video:\n- {{point1}}\n- {{point2}}\n\n#{{hashtag1}} #{{hashtag2}}"},
+  {name:"Professional Email",body:"Subject: {{subject}}\n\nHi {{name}},\n\n{{opening}}\n\n{{main}}\n\nBest,\n{{your_name}}"},
+  {name:"LinkedIn Post",body:"{{hook}}\n\n{{story}}\n\nTakeaway: {{takeaway}}\n\n#{{hashtag}}"},
+  {name:"Meeting Notes",body:"Meeting: {{title}}\nDate: {{date}}\n\nDecisions:\n{{decisions}}\n\nActions:\n{{actions}}"}
+];
+let current = 'templates';
 const nav = document.getElementById('nav');
-const main = document.getElementById('main');
-let current = 'diff';
+const mainEl = document.getElementById('main');
 
-function renderNav() {
-  nav.innerHTML = tools.map(t =>
-    `<button data-tool="${t.id}" class="${t.id===current?'active':''}">${t.name}</button>`
-  ).join('');
-  nav.querySelectorAll('button').forEach(btn => {
-    btn.onclick = () => { current = btn.dataset.tool; render(); };
-  });
+function renderNav(){
+  nav.innerHTML = tools.map(t=>`<button data-t="${t.id}" class="${t.id===current?'active':''}">${t.name}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{current=b.dataset.t;render();});
 }
-
-function render() {
+function render(){
   renderNav();
-  main.innerHTML = getToolHTML(current);
-  attachHandlers(current);
+  mainEl.innerHTML = getHTML(current);
+  attach(current);
 }
-
-function getToolHTML(id) {
-  const templates = {
-    diff: `<div class="tool active"><div class="card"><h2>Text Diff</h2>
-      <div class="grid-2">
-        <div><label>Original</label><textarea id="diffA" placeholder="Paste original text"></textarea></div>
-        <div><label>Modified</label><textarea id="diffB" placeholder="Paste changed text"></textarea></div>
-      </div>
-      <button class="primary" id="runDiff">Compare</button>
-      <div class="output" id="diffOut"></div></div></div>`,
-    json: `<div class="tool active"><div class="card"><h2>JSON Formatter / Validator</h2>
-      <textarea id="jsonIn" placeholder='{"example": "value"}'></textarea>
-      <div class="row" style="margin-top:.45rem">
-        <button class="primary" id="jsonFormat">Format</button>
-        <button class="secondary" id="jsonMinify">Minify</button>
-        <button class="secondary" id="jsonValidate">Validate</button>
-      </div>
-      <div class="output" id="jsonOut"></div></div></div>`,
-    time: `<div class="tool active"><div class="card"><h2>Timestamp & Timezone</h2>
-      <label>Unix timestamp (seconds) or date string</label>
-      <input id="timeIn" placeholder="1704067200 or 2024-01-01T00:00:00Z">
-      <button class="primary" id="timeConvert" style="margin-top:.45rem">Convert</button>
-      <div class="output" id="timeOut"></div></div></div>`,
-    color: `<div class="tool active"><div class="card"><h2>Color Preview</h2>
-      <label>Hex, rgb(), or named color</label>
-      <input id="colorIn" placeholder="#58a6ff or rgb(88,166,255)">
-      <button class="primary" id="colorConvert" style="margin-top:.45rem">Preview</button>
-      <div class="color-preview" id="colorPreview"></div>
-      <div class="output" id="colorOut"></div></div></div>`,
-    hash: `<div class="tool active"><div class="card"><h2>Hash Generator</h2>
-      <textarea id="hashIn" placeholder="Text to hash"></textarea>
-      <div class="row" style="margin-top:.45rem">
-        <select id="hashAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
-        <button class="primary" id="hashRun">Generate</button>
-      </div>
-      <div class="output" id="hashOut"></div></div></div>`,
-    base64: `<div class="tool active"><div class="card"><h2>Base64 Encode / Decode</h2>
-      <textarea id="b64In" placeholder="Text or Base64"></textarea>
-      <div class="row" style="margin-top:.45rem">
-        <button class="primary" id="b64Enc">Encode</button>
-        <button class="secondary" id="b64Dec">Decode</button>
-      </div>
-      <div class="output" id="b64Out"></div></div></div>`,
-    uuid: `<div class="tool active"><div class="card"><h2>UUID Generator</h2>
-      <button class="primary" id="uuidGen">Generate UUID v4</button>
-      <div class="output" id="uuidOut" style="margin-top:.65rem"></div>
-      <button class="secondary" id="uuidCopy" style="margin-top:.4rem">Copy</button></div></div>`,
-    pass: `<div class="tool active"><div class="card"><h2>Password Generator</h2>
+function getHTML(id){
+  const map = {
+    templates:`<div class="card"><h2>Template Engine</h2>
+      <label>Saved templates</label><select id="tplSel"></select>
+      <label style="margin-top:.4rem">Template body (use {{variable}})</label>
+      <textarea id="tplBody"></textarea>
+      <div id="tplVars" class="row"></div>
+      <button class="primary" id="tplFill">Fill</button>
+      <button class="secondary" id="tplSave">Save New</button>
+      <div class="output" id="tplOut"></div>
+      <p class="small">Stored only in this browser.</p></div>`,
+    matrix:`<div class="card"><h2>Weighted Decision Matrix</h2>
       <div class="row">
-        <div style="flex:1"><label>Length</label><input type="number" id="passLen" value="20" min="8" max="128"></div>
-        <div style="flex:1.4"><label>Character sets</label>
-          <label style="display:inline-block;margin-right:.6rem"><input type="checkbox" id="passUpper" checked> Upper</label>
-          <label style="display:inline-block;margin-right:.6rem"><input type="checkbox" id="passLower" checked> Lower</label>
-          <label style="display:inline-block;margin-right:.6rem"><input type="checkbox" id="passNum" checked> Numbers</label>
-          <label style="display:inline-block"><input type="checkbox" id="passSym" checked> Symbols</label>
-        </div>
+        <div style="flex:1"><label>Options (one per line)</label><textarea id="matOpt" placeholder="Buy A\nBuy B"></textarea></div>
+        <div style="flex:1"><label>Criteria (name:weight)</label><textarea id="matCrit" placeholder="Price:4\nQuality:5"></textarea></div>
       </div>
-      <button class="primary" id="passGen">Generate</button>
-      <div class="output" id="passOut" style="margin-top:.65rem"></div></div></div>`,
-    aspect: `<div class="tool active"><div class="card"><h2>Aspect Ratio Calculator</h2>
+      <button class="primary" id="matBuild">Build</button>
+      <div id="matTable" style="margin-top:.5rem;overflow:auto"></div>
+      <div class="output" id="matOut"></div></div>`,
+    inbox:`<div class="card"><h2>Research Inbox</h2>
       <div class="row">
-        <div style="flex:1"><label>Width</label><input type="number" id="aspW" value="1920"></div>
-        <div style="flex:1"><label>Height</label><input type="number" id="aspH" value="1080"></div>
+        <div style="flex:2"><label>Title</label><input id="inTitle"></div>
+        <div style="flex:1"><label>Status</label><select id="inStatus"><option>to-read</option><option>reading</option><option>done</option><option>archived</option></select></div>
       </div>
-      <button class="primary" id="aspCalc">Calculate</button>
-      <div class="output" id="aspOut"></div></div></div>`,
-    count: `<div class="tool active"><div class="card"><h2>Text Counter</h2>
-      <textarea id="countIn" placeholder="Type or paste text..."></textarea>
-      <div class="output" id="countOut" style="margin-top:.45rem"></div></div></div>`,
-    case: `<div class="tool active"><div class="card"><h2>Case Converter</h2>
-      <textarea id="caseIn" placeholder="Type text to convert"></textarea>
-      <div class="row" style="margin-top:.45rem">
-        <button class="secondary" data-case="upper">UPPER</button>
-        <button class="secondary" data-case="lower">lower</button>
-        <button class="secondary" data-case="title">Title Case</button>
-        <button class="secondary" data-case="sentence">Sentence case</button>
-      </div>
-      <div class="output" id="caseOut"></div></div></div>`,
-    units: `<div class="tool active"><div class="card"><h2>Unit Converter</h2>
+      <label>Notes / link</label><textarea id="inNotes"></textarea>
+      <label>Tags</label><input id="inTags">
+      <button class="primary" id="inAdd">Add</button>
+      <div class="row" style="margin-top:.4rem"><input id="inSearch" placeholder="Search..." style="flex:1"><select id="inFilter"><option value="">All</option><option>to-read</option><option>reading</option><option>done</option><option>archived</option></select></div>
+      <div id="inList"></div></div>`,
+    warranty:`<div class="card"><h2>Warranty Vault</h2>
       <div class="row">
-        <div style="flex:1"><label>Value</label><input type="number" id="unitVal" value="1" step="any"></div>
-        <div style="flex:1"><label>From</label>
-          <select id="unitFrom">
-            <option value="m">meters</option><option value="km">kilometers</option><option value="cm">centimeters</option>
-            <option value="ft">feet</option><option value="in">inches</option><option value="mi">miles</option>
-            <option value="kg">kilograms</option><option value="lb">pounds</option><option value="g">grams</option>
-            <option value="c">Celsius</option><option value="f">Fahrenheit</option>
-          </select>
-        </div>
-        <div style="flex:1"><label>To</label>
-          <select id="unitTo">
-            <option value="ft">feet</option><option value="m">meters</option><option value="km">kilometers</option>
-            <option value="in">inches</option><option value="mi">miles</option><option value="cm">centimeters</option>
-            <option value="lb">pounds</option><option value="kg">kilograms</option><option value="g">grams</option>
-            <option value="f">Fahrenheit</option><option value="c">Celsius</option>
-          </select>
-        </div>
+        <div style="flex:2"><label>Name</label><input id="wName"></div>
+        <div style="flex:1"><label>Purchase date</label><input type="date" id="wDate"></div>
+        <div style="flex:1"><label>Months</label><input type="number" id="wMonths" value="12"></div>
       </div>
-      <button class="primary" id="unitConvert">Convert</button>
-      <div class="output" id="unitOut"></div></div></div>`,
-    regex: `<div class="tool active"><div class="card"><h2>Regex Tester</h2>
-      <label>Pattern</label>
-      <input id="regexPattern" placeholder="e.g. \\d+ or (\\w+)@(\\w+\\.\\w+)" value="\\b\\w+@\\w+\\.\\w+\\b">
-      <div class="row" style="margin-top:.4rem">
-        <div style="flex:1">
-          <label>Flags</label>
-          <div>
-            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagG" checked> g (global)</label>
-            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagI"> i (ignore case)</label>
-            <label style="display:inline-block;margin-right:.7rem"><input type="checkbox" id="flagM"> m (multiline)</label>
-            <label style="display:inline-block"><input type="checkbox" id="flagS"> s (dotall)</label>
-          </div>
-        </div>
-      </div>
-      <label style="margin-top:.5rem">Test string</label>
-      <textarea id="regexText" placeholder="Paste text to test against the pattern">Contact us at hello@example.com or support@mytool.lab for help.</textarea>
-      <button class="primary" id="regexRun" style="margin-top:.45rem">Test</button>
-      <div class="output" id="regexOut"></div>
-      <p class="small">Matches, groups, and any errors are shown below. Everything runs locally.</p>
-    </div></div>`,
+      <label>Notes</label><textarea id="wNotes"></textarea>
+      <label>Photo (local only)</label><input type="file" id="wPhoto" accept="image/*">
+      <button class="primary" id="wAdd">Save</button>
+      <div id="wList"></div>
+      <p class="small">Images stored as data in this browser only.</p></div>`,
+    diff:`<div class="card"><h2>Text Diff</h2><div class="row"><div style="flex:1"><label>Original</label><textarea id="dA"></textarea></div><div style="flex:1"><label>Modified</label><textarea id="dB"></textarea></div></div><button class="primary" id="dRun">Compare</button><div class="output" id="dOut"></div></div>`,
+    json:`<div class="card"><h2>JSON</h2><textarea id="jIn"></textarea><div class="row"><button class="primary" id="jFmt">Format</button><button class="secondary" id="jMin">Minify</button><button class="secondary" id="jVal">Validate</button></div><div class="output" id="jOut"></div></div>`,
+    regex:`<div class="card"><h2>Regex</h2><label>Pattern</label><input id="rPat" value="\\b\\w+@\\w+\\.\\w+\\b"><div><label><input type="checkbox" id="rG" checked> g</label> <label><input type="checkbox" id="rI"> i</label></div><textarea id="rText">hello@example.com</textarea><button class="primary" id="rRun">Test</button><div class="output" id="rOut"></div></div>`,
+    pass:`<div class="card"><h2>Password</h2><label>Length</label><input type="number" id="pLen" value="20"><button class="primary" id="pGen">Generate</button><div class="output" id="pOut"></div></div>`,
+    count:`<div class="card"><h2>Counter</h2><textarea id="cIn"></textarea><div class="output" id="cOut"></div></div>`
   };
-  return templates[id] || '';
+  return map[id]||'<div class="card">Tool</div>';
 }
-
-function attachHandlers(id) {
-  if (id === 'diff') document.getElementById('runDiff').onclick = runDiff;
-  if (id === 'json') {
-    document.getElementById('jsonFormat').onclick = () => jsonOp('format');
-    document.getElementById('jsonMinify').onclick = () => jsonOp('minify');
-    document.getElementById('jsonValidate').onclick = () => jsonOp('validate');
-  }
-  if (id === 'time') document.getElementById('timeConvert').onclick = runTime;
-  if (id === 'color') document.getElementById('colorConvert').onclick = runColor;
-  if (id === 'hash') document.getElementById('hashRun').onclick = runHash;
-  if (id === 'base64') {
-    document.getElementById('b64Enc').onclick = () => b64('enc');
-    document.getElementById('b64Dec').onclick = () => b64('dec');
-  }
-  if (id === 'uuid') {
-    document.getElementById('uuidGen').onclick = genUUID;
-    document.getElementById('uuidCopy').onclick = () => {
-      const t = document.getElementById('uuidOut').textContent;
-      if (t) navigator.clipboard.writeText(t);
-    };
-  }
-  if (id === 'pass') document.getElementById('passGen').onclick = genPass;
-  if (id === 'aspect') document.getElementById('aspCalc').onclick = calcAspect;
-  if (id === 'count') {
-    const ta = document.getElementById('countIn');
-    ta.oninput = updateCount;
-    updateCount();
-  }
-  if (id === 'case') {
-    document.querySelectorAll('[data-case]').forEach(btn => {
-      btn.onclick = () => convertCase(btn.dataset.case);
-    });
-  }
-  if (id === 'units') document.getElementById('unitConvert').onclick = convertUnits;
-  if (id === 'regex') document.getElementById('regexRun').onclick = runRegex;
-}
-
-function runDiff() {
-  const a = document.getElementById('diffA').value.split('\n');
-  const b = document.getElementById('diffB').value.split('\n');
-  let out = '';
-  const max = Math.max(a.length, b.length);
-  for (let i = 0; i < max; i++) {
-    const la = a[i] || '';
-    const lb = b[i] || '';
-    if (la !== lb) out += `- ${la}\n+ ${lb}\n`;
-    else out += `  ${la}\n`;
-  }
-  document.getElementById('diffOut').textContent = out || 'No differences.';
-}
-
-function jsonOp(mode) {
-  const raw = document.getElementById('jsonIn').value;
-  const out = document.getElementById('jsonOut');
-  try {
-    const obj = JSON.parse(raw);
-    if (mode === 'format') out.textContent = JSON.stringify(obj, null, 2);
-    else if (mode === 'minify') out.textContent = JSON.stringify(obj);
-    else out.textContent = 'Valid JSON';
-  } catch (e) { out.textContent = 'Error: ' + e.message; }
-}
-
-function runTime() {
-  const v = document.getElementById('timeIn').value.trim();
-  const out = document.getElementById('timeOut');
-  let d;
-  if (/^\d+$/.test(v)) d = new Date(parseInt(v, 10) * 1000);
-  else d = new Date(v);
-  if (isNaN(d.getTime())) { out.textContent = 'Invalid date or timestamp'; return; }
-  out.textContent = `Local: ${d.toString()}\nUTC: ${d.toUTCString()}\nISO: ${d.toISOString()}\nUnix (s): ${Math.floor(d.getTime()/1000)}`;
-}
-
-function runColor() {
-  const v = document.getElementById('colorIn').value.trim();
-  const prev = document.getElementById('colorPreview');
-  const out = document.getElementById('colorOut');
-  prev.style.background = v || 'transparent';
-  out.textContent = v ? `Previewing: ${v}` : 'Enter a color value';
-}
-
-async function runHash() {
-  const text = document.getElementById('hashIn').value;
-  const algo = document.getElementById('hashAlgo').value;
-  const enc = new TextEncoder().encode(text);
-  const buf = await crypto.subtle.digest(algo, enc);
-  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-  document.getElementById('hashOut').textContent = hex;
-}
-
-function b64(mode) {
-  const v = document.getElementById('b64In').value;
-  const out = document.getElementById('b64Out');
-  try {
-    out.textContent = mode === 'enc'
-      ? btoa(unescape(encodeURIComponent(v)))
-      : decodeURIComponent(escape(atob(v)));
-  } catch (e) { out.textContent = 'Error: ' + e.message; }
-}
-
-function genUUID() {
-  document.getElementById('uuidOut').textContent = crypto.randomUUID();
-}
-
-function genPass() {
-  const len = Math.max(8, Math.min(128, parseInt(document.getElementById('passLen').value, 10) || 20));
-  const sets = [];
-  if (document.getElementById('passUpper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-  if (document.getElementById('passLower').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
-  if (document.getElementById('passNum').checked) sets.push('0123456789');
-  if (document.getElementById('passSym').checked) sets.push('!@#$%^&*()_+-=[]{}|;:,.<>?');
-  if (!sets.length) { document.getElementById('passOut').textContent = 'Select at least one character set'; return; }
-  const all = sets.join('');
-  const arr = new Uint32Array(len);
-  crypto.getRandomValues(arr);
-  let p = '';
-  for (let i = 0; i < len; i++) p += all[arr[i] % all.length];
-  document.getElementById('passOut').textContent = p;
-}
-
-function calcAspect() {
-  const w = parseFloat(document.getElementById('aspW').value);
-  const h = parseFloat(document.getElementById('aspH').value);
-  if (!w || !h || w <= 0 || h <= 0) { document.getElementById('aspOut').textContent = 'Enter positive numbers'; return; }
-  const gcd = (a,b) => b ? gcd(b, a % b) : a;
-  const g = gcd(Math.round(w), Math.round(h));
-  const ratio = `${Math.round(w)/g}:${Math.round(h)/g}`;
-  document.getElementById('aspOut').textContent =
-    `Simplified ratio: ${ratio}\nDecimal: ${(w/h).toFixed(4)}\n16:9 height for this width: ${(w * 9 / 16).toFixed(0)}\n9:16 width for this height: ${(h * 9 / 16).toFixed(0)}`;
-}
-
-function updateCount() {
-  const t = document.getElementById('countIn').value;
-  const words = t.trim() ? t.trim().split(/\s+/).length : 0;
-  document.getElementById('countOut').textContent =
-    `Characters: ${t.length}\nWords: ${words}\nLines: ${t.split('\n').length}\nCharacters (no spaces): ${t.replace(/\s/g,'').length}`;
-}
-
-function convertCase(mode) {
-  const t = document.getElementById('caseIn').value;
-  let result = t;
-  if (mode === 'upper') result = t.toUpperCase();
-  else if (mode === 'lower') result = t.toLowerCase();
-  else if (mode === 'title') result = t.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
-  else if (mode === 'sentence') result = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
-  document.getElementById('caseOut').textContent = result;
-}
-
-function convertUnits() {
-  const val = parseFloat(document.getElementById('unitVal').value);
-  const from = document.getElementById('unitFrom').value;
-  const to = document.getElementById('unitTo').value;
-  const out = document.getElementById('unitOut');
-  if (isNaN(val)) { out.textContent = 'Enter a number'; return; }
-
-  const toBase = {
-    m: v => v, km: v => v * 1000, cm: v => v / 100, ft: v => v * 0.3048, in: v => v * 0.0254, mi: v => v * 1609.344,
-    kg: v => v, lb: v => v * 0.453592, g: v => v / 1000,
-    c: v => v, f: v => (v - 32) * 5/9
+function attach(id){
+  if(id==='templates') initTpl();
+  if(id==='matrix') document.getElementById('matBuild').onclick=buildMat;
+  if(id==='inbox'){renderInbox();document.getElementById('inAdd').onclick=addInbox;document.getElementById('inSearch').oninput=renderInbox;document.getElementById('inFilter').onchange=renderInbox;}
+  if(id==='warranty'){renderW();document.getElementById('wAdd').onclick=addW;}
+  if(id==='diff') document.getElementById('dRun').onclick=()=>{
+    const a=document.getElementById('dA').value.split('\n'),b=document.getElementById('dB').value.split('\n');
+    let o=''; for(let i=0;i<Math.max(a.length,b.length);i++){const la=a[i]||'',lb=b[i]||''; o+= la===lb?`  ${la}\n`:`- ${la}\n+ ${lb}\n`;}
+    document.getElementById('dOut').textContent=o||'No differences';
   };
-  const fromBase = {
-    m: v => v, km: v => v / 1000, cm: v => v * 100, ft: v => v / 0.3048, in: v => v / 0.0254, mi: v => v / 1609.344,
-    kg: v => v, lb: v => v / 0.453592, g: v => v * 1000,
-    c: v => v, f: v => v * 9/5 + 32
+  if(id==='json'){
+    document.getElementById('jFmt').onclick=()=>jsonOp('f');
+    document.getElementById('jMin').onclick=()=>jsonOp('m');
+    document.getElementById('jVal').onclick=()=>jsonOp('v');
+  }
+  if(id==='regex') document.getElementById('rRun').onclick=runRegex;
+  if(id==='pass') document.getElementById('pGen').onclick=()=>{
+    const len=+document.getElementById('pLen').value||20;
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
+    const arr=new Uint32Array(len); crypto.getRandomValues(arr);
+    document.getElementById('pOut').textContent=[...arr].map(n=>chars[n%chars.length]).join('');
   };
-
-  const length = ['m','km','cm','ft','in','mi'];
-  const weight = ['kg','lb','g'];
-  const temp = ['c','f'];
-  const groups = [length, weight, temp];
-  const fromGroup = groups.find(g => g.includes(from));
-  const toGroup = groups.find(g => g.includes(to));
-  if (!fromGroup || fromGroup !== toGroup) {
-    out.textContent = 'Convert only within the same type (length, weight, or temperature).';
-    return;
-  }
-
-  const base = toBase[from](val);
-  const result = fromBase[to](base);
-  out.textContent = `${val} ${from} = ${result.toPrecision(6)} ${to}`;
-}
-
-function runRegex() {
-  const pattern = document.getElementById('regexPattern').value;
-  const text = document.getElementById('regexText').value;
-  const out = document.getElementById('regexOut');
-  let flags = '';
-  if (document.getElementById('flagG').checked) flags += 'g';
-  if (document.getElementById('flagI').checked) flags += 'i';
-  if (document.getElementById('flagM').checked) flags += 'm';
-  if (document.getElementById('flagS').checked) flags += 's';
-
-  try {
-    const re = new RegExp(pattern, flags);
-    const matches = [];
-    if (flags.includes('g')) {
-      let m;
-      while ((m = re.exec(text)) !== null) {
-        matches.push({ full: m[0], groups: m.slice(1), index: m.index });
-        if (m.index === re.lastIndex) re.lastIndex++;
-      }
-    } else {
-      const m = re.exec(text);
-      if (m) matches.push({ full: m[0], groups: m.slice(1), index: m.index });
-    }
-
-    if (!matches.length) {
-      out.textContent = 'No matches.';
-      return;
-    }
-
-    let result = `Found ${matches.length} match${matches.length === 1 ? '' : 'es'}:\n\n`;
-    matches.forEach((m, i) => {
-      result += `#${i + 1} at index ${m.index}: "${m.full}"\n`;
-      if (m.groups.length) {
-        m.groups.forEach((g, gi) => {
-          result += `  Group ${gi + 1}: ${g === undefined ? '(undefined)' : '"' + g + '"'}\n`;
-        });
-      }
-      result += '\n';
-    });
-    out.textContent = result.trim();
-  } catch (e) {
-    out.textContent = 'Regex error: ' + e.message;
+  if(id==='count'){
+    const ta=document.getElementById('cIn');
+    const upd=()=>{const t=ta.value; document.getElementById('cOut').textContent=`Chars: ${t.length}\nWords: ${t.trim()?t.trim().split(/\\s+/).length:0}\nLines: ${t.split('\\n').length}`;};
+    ta.oninput=upd; upd();
   }
 }
+function jsonOp(m){
+  const raw=document.getElementById('jIn').value, out=document.getElementById('jOut');
+  try{const o=JSON.parse(raw); out.textContent=m==='f'?JSON.stringify(o,null,2):m==='m'?JSON.stringify(o):'Valid JSON';}
+  catch(e){out.textContent='Error: '+e.message;}
+}
+function runRegex(){
+  const pat=document.getElementById('rPat').value, text=document.getElementById('rText').value, out=document.getElementById('rOut');
+  let flags=''; if(document.getElementById('rG').checked) flags+='g'; if(document.getElementById('rI').checked) flags+='i';
+  try{
+    const re=new RegExp(pat,flags); const matches=[];
+    if(flags.includes('g')){let m; while(m=re.exec(text)){matches.push(m[0]); if(m.index===re.lastIndex) re.lastIndex++;}}
+    else{const m=re.exec(text); if(m) matches.push(m[0]);}
+    out.textContent=matches.length?matches.join('\n'):'No matches';
+  }catch(e){out.textContent='Error: '+e.message;}
+}
+function loadT(){let s=JSON.parse(localStorage.getItem('mtl-t')||'null'); if(!s){s=defaultTemplates; localStorage.setItem('mtl-t',JSON.stringify(s));} return s;}
+function initTpl(){
+  const sel=document.getElementById('tplSel'); const list=loadT();
+  sel.innerHTML=list.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
+  sel.onchange=loadSel; loadSel();
+  document.getElementById('tplFill').onclick=fillT;
+  document.getElementById('tplSave').onclick=()=>{const n=prompt('Template name?'); if(!n)return; const l=loadT(); l.push({name:n,body:document.getElementById('tplBody').value}); localStorage.setItem('mtl-t',JSON.stringify(l)); initTpl();};
+}
+function loadSel(){const t=loadT()[document.getElementById('tplSel').value]; document.getElementById('tplBody').value=t.body; const vars=[...new Set((t.body.match(/\\{\\{([^}]+)\\}\\}/g)||[]).map(x=>x.slice(2,-2).trim()))]; document.getElementById('tplVars').innerHTML=vars.map(v=>`<div style="flex:1;min-width:120px"><label>{{${v}}}</label><input data-v="${v}"></div>`).join('');}
+function fillT(){let b=document.getElementById('tplBody').value; document.querySelectorAll('[data-v]').forEach(i=>{b=b.replace(new RegExp('\\\\{\\\\{\\\\s*'+i.dataset.v+'\\\\s*\\\\}\\\\}','g'), i.value||'{{'+i.dataset.v+'}}');}); document.getElementById('tplOut').textContent=b;}
+function buildMat(){
+  const opts=document.getElementById('matOpt').value.split('\\n').map(s=>s.trim()).filter(Boolean);
+  const crit=document.getElementById('matCrit').value.split('\\n').map(s=>s.trim()).filter(Boolean).map(l=>{const [n,w]=l.split(':'); return {name:n.trim(),w:parseFloat(w)||1};});
+  if(!opts.length||!crit.length){document.getElementById('matOut').textContent='Add options and criteria'; return;}
+  let html='<table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr><th></th>'+crit.map(c=>`<th>${c.name}<br><span class="small">w${c.w}</span></th>`).join('')+'<th>Total</th></tr>';
+  opts.forEach((o,oi)=>{html+=`<tr><td>${o}</td>`+crit.map((c,ci)=>`<td><input type="number" class="ms" data-o="${oi}" data-c="${ci}" value="0" style="width:50px"></td>`).join('')+`<td id="tot${oi}">0</td></tr>`;});
+  html+='</table>'; document.getElementById('matTable').innerHTML=html;
+  document.querySelectorAll('.ms').forEach(i=>i.oninput=()=>updMat(opts,crit));
+  updMat(opts,crit);
+}
+function updMat(opts,crit){
+  const tot=opts.map(()=>0);
+  document.querySelectorAll('.ms').forEach(i=>{tot[+i.dataset.o]+=(+i.value||0)*crit[+i.dataset.c].w;});
+  opts.forEach((_,i)=>document.getElementById('tot'+i).textContent=tot[i].toFixed(1));
+  const rank=opts.map((n,i)=>({n,t:tot[i]})).sort((a,b)=>b.t-a.t);
+  document.getElementById('matOut').textContent='Ranking:\\n'+rank.map((r,i)=>`${i+1}. ${r.n} — ${r.t.toFixed(1)}`).join('\\n');
+}
+function loadI(){return JSON.parse(localStorage.getItem('mtl-i')||'[]');}
+function renderInbox(){
+  const q=(document.getElementById('inSearch').value||'').toLowerCase();
+  const f=document.getElementById('inFilter').value;
+  let list=loadI(); if(f) list=list.filter(i=>i.status===f); if(q) list=list.filter(i=>(i.title+i.notes+i.tags).toLowerCase().includes(q));
+  document.getElementById('inList').innerHTML=list.map(i=>`<div class="item"><strong>${i.title}</strong> <span class="small">(${i.status})</span><div class="small">${i.tags||''}</div><div style="white-space:pre-wrap;margin:.2rem 0">${i.notes||''}</div><button class="secondary" onclick="delI(${i.id})">Delete</button></div>`).join('')||'<p class="small">Empty</p>';
+}
+function addInbox(){
+  const item={id:Date.now(),title:document.getElementById('inTitle').value||'Untitled',status:document.getElementById('inStatus').value,notes:document.getElementById('inNotes').value,tags:document.getElementById('inTags').value};
+  const l=loadI(); l.unshift(item); localStorage.setItem('mtl-i',JSON.stringify(l));
+  document.getElementById('inTitle').value=document.getElementById('inNotes').value=document.getElementById('inTags').value='';
+  renderInbox();
+}
+function delI(id){if(!confirm('Delete?'))return; localStorage.setItem('mtl-i',JSON.stringify(loadI().filter(i=>i.id!==id))); renderInbox();}
+window.delI=delI;
+function loadW(){return JSON.parse(localStorage.getItem('mtl-w')||'[]');}
+function renderW(){
+  document.getElementById('wList').innerHTML=loadW().map(i=>{
+    let exp=''; if(i.date&&i.months){const d=new Date(i.date); d.setMonth(d.getMonth()+i.months); exp=d.toISOString().slice(0,10);}
+    return `<div class="item"><strong>${i.name}</strong><div class="small">Bought: ${i.date||'—'} · ${i.months} mo${exp?' · Exp: '+exp:''}</div><div style="white-space:pre-wrap">${i.notes||''}</div>${i.photo?`<img class="thumb" src="${i.photo}">`:''}<button class="secondary" onclick="delW(${i.id})">Delete</button></div>`;
+  }).join('')||'<p class="small">Empty</p>';
+}
+function addW(){
+  const file=document.getElementById('wPhoto').files[0];
+  const base={id:Date.now(),name:document.getElementById('wName').value||'Unnamed',date:document.getElementById('wDate').value,months:+document.getElementById('wMonths').value||0,notes:document.getElementById('wNotes').value,photo:null};
+  const done=item=>{const l=loadW(); l.unshift(item); localStorage.setItem('mtl-w',JSON.stringify(l)); document.getElementById('wName').value=document.getElementById('wNotes').value=''; document.getElementById('wPhoto').value=''; renderW();};
+  if(file){const r=new FileReader(); r.onload=e=>{base.photo=e.target.result; done(base);}; r.readAsDataURL(file);}
+  else done(base);
+}
+function delW(id){if(!confirm('Delete?'))return; localStorage.setItem('mtl-w',JSON.stringify(loadW().filter(i=>i.id!==id))); renderW();}
+window.delW=delW;
 
-const themeBtn = document.getElementById('themeBtn');
-themeBtn.onclick = () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('mtl-theme', next);
+document.getElementById('themeBtn').onclick=()=>{
+  const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('mtl-theme',n);
 };
-if (localStorage.getItem('mtl-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
-
+if(localStorage.getItem('mtl-theme')==='light') document.documentElement.setAttribute('data-theme','light');
 render();
 </script>
 </body>
